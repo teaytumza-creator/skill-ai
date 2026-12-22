@@ -1,0 +1,12 @@
+# Reproducible runtime outputs
+demo_output/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+
+# OS / editor files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SkillAI Shared Board Record",
+  "description": "1 record = 1 Google Sheet row / 1 JSONL line. Enables decoupled hive-mind coordination without sharing internal node state.",
+  "type": "object",
+  "required": [
+    "record_id",
+    "timestamp",
+    "task_id",
+    "node_id",
+    "record_type",
+    "status",
+    "summary",
+    "next_hint"
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string",
+      "description": "Unique row ID (e.g. R-0001)"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "task_id": {
+      "type": "string",
+      "description": "Shared problem/mission identifier"
+    },
+    "parent_id": {
+      "type": ["string", "null"],
+      "description": "Previous record_id for branch/tree tracing"
+    },
+    "node_id": {
+      "type": "string",
+      "description": "Module/agent that wrote this record (e.g. 02-eliminate-archive, 08-coordinator-prune)"
+    },
+    "record_type": {
+      "type": "string",
+      "enum": [
+        "signal",
+        "hypothesis",
+        "pruned_path",
+        "edge_case_archive",
+        "composed_result",
+        "failure_path",
+        "crystallized_skill"
+      ]
+    },
+    "constraint_tier": {
+      "type": "string",
+      "enum": ["base", "hard", "semi_hard", "execution"],
+      "default": "execution"
+    },
+    "signal_class": {
+      "type": "string",
+      "enum": ["signal", "noise_to_impact", "pure_noise", "unknown"],
+      "default": "unknown"
+    },
+    "anchor_balance": {
+      "type": "string",
+      "description": "Directional drift across 2 anchors (e.g. balanced | lean_open | lean_rigid | lean_micro | lean_macro | lean_white | lean_black)"
+    },
+    "outcome_usable": {
+      "type": "string",
+      "enum": ["yes", "no", "untested"],
+      "default": "untested"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["active", "pruned", "archived", "rerouted", "verified"]
+    },
+    "summary": {
+      "type": "string",
+      "description": "Plain-language action/finding (no jargon padding)"
+    },
+    "failure_reason": {
+      "type": ["string", "null"],
+      "description": "Populated only when status is pruned/rerouted or record_type is failure_path"
+    },
+    "next_hint": {
+      "type": "string",
+      "description": "Suggested jump target node_id (not forced sequential step)"
+    }
+  }
+}
