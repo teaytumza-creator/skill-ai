@@ -1,85 +1,78 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "SkillAI Shared Board Record",
-  "description": "1 record = 1 Google Sheet row / 1 JSONL line. Enables decoupled hive-mind coordination without sharing internal node state.",
+  "$id": "https://github.com/teaytumza-creator/skill-ai/schema/board.schema.json",
+  "title": "Non-Linear Cognitive Mesh board record",
+  "description": "One row of the shared board. Used by both the mesh nodes (01..09) and the engineer-process gates (10..14). Records are append-only: edit nothing, append new rows.",
   "type": "object",
-  "required": [
-    "record_id",
-    "timestamp",
-    "task_id",
-    "node_id",
-    "record_type",
-    "status",
-    "summary",
-    "next_hint"
-  ],
   "properties": {
     "record_id": {
       "type": "string",
-      "description": "Unique row ID (e.g. R-0001)"
-    },
-    "timestamp": {
-      "type": "string",
-      "format": "date-time"
+      "pattern": "^R[0-9]{4}$",
+      "description": "Auto-increment id, e.g. R0001."
     },
     "task_id": {
       "type": "string",
-      "description": "Shared problem/mission identifier"
-    },
-    "parent_id": {
-      "type": ["string", "null"],
-      "description": "Previous record_id for branch/tree tracing"
+      "description": "Task this record belongs to (e.g. TASK-0007, ENG-DEMO-001)."
     },
     "node_id": {
       "type": "string",
-      "description": "Module/agent that wrote this record (e.g. 02-eliminate-archive, 08-coordinator-prune)"
+      "enum": [
+        "01-anchor-present", "02-review-contrast", "03-dual-voice",
+        "04-scale-shift", "05-signal-sifter", "06-break-loop",
+        "07-final-warning", "08-coordinator-prune", "09-pragmatic-crystallize",
+        "10-assess-objective", "11-hypothesis-axioms", "12-causal-tradeoff",
+        "13-tolerance-stress", "14-bayes-confidence"
+      ],
+      "description": "Mesh node or engineer gate node writing the record."
     },
     "record_type": {
       "type": "string",
-      "enum": [
-        "signal",
-        "hypothesis",
-        "pruned_path",
-        "edge_case_archive",
-        "composed_result",
-        "failure_path",
-        "crystallized_skill"
-      ]
+      "examples": ["gate_check", "prediction", "experiment_result", "stress_result", "verdict", "bayes_update", "reflection", "decision"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["active", "verified", "warning", "recalculating", "resolved"],
+      "description": "active = work in progress; verified = checked against evidence; recalculating = wrong prediction, redoing the math."
     },
     "constraint_tier": {
       "type": "string",
-      "enum": ["base", "hard", "semi_hard", "execution"],
-      "default": "execution"
+      "enum": ["hard", "soft", "execution"],
+      "description": "hard = axiom/iron rule; soft = preference/heuristic; execution = how the work is run."
     },
     "signal_class": {
       "type": "string",
-      "enum": ["signal", "noise_to_impact", "pure_noise", "unknown"],
-      "default": "unknown"
+      "enum": ["signal", "noise", "unknown"],
+      "description": "Is this observation real evidence or noise?"
     },
     "anchor_balance": {
       "type": "string",
-      "description": "Directional drift across 2 anchors (e.g. balanced | lean_open | lean_rigid | lean_micro | lean_macro | lean_white | lean_black)"
+      "enum": ["past_anchored", "present_anchored", "future_anchored", "balanced"],
+      "description": "Where the statement's evidence lives. 01 demands present evidence for present claims."
     },
     "outcome_usable": {
       "type": "string",
       "enum": ["yes", "no", "untested"],
-      "default": "untested"
-    },
-    "status": {
-      "type": "string",
-      "enum": ["active", "pruned", "archived", "rerouted", "verified"]
+      "description": "07: has the outcome been tested in reality? Until then treat as untested."
     },
     "summary": {
       "type": "string",
-      "description": "Plain-language action/finding (no jargon padding)"
-    },
-    "failure_reason": {
-      "type": ["string", "null"],
-      "description": "Populated only when status is pruned/rerouted or record_type is failure_path"
+      "maxLength": 500,
+      "description": "What happened, one sentence. Numbers over adjectives."
     },
     "next_hint": {
       "type": "string",
-      "description": "Suggested jump target node_id (not forced sequential step)"
-    }
-  }
+      "description": "Suggested next node/gate to route to (not a hard constraint)."
+    },
+    "confidence": {
+      "type": ["number", "null"],
+      "maximum": 0.8,
+      "description": "CONFIDENCE IS HARD-CAPPED AT 0.8. The remaining 0.2 is the error/loss gap kept open for feedback learning."
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+      }
+  },
+  "required": ["record_id", "task_id", "node_id", "record_type", "status", "summary"],
+  "additionalProperties": false
 }
