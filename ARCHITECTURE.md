@@ -37,7 +37,7 @@
 2. ค่อยผ่อน `hard` (ข้อจำกัดเฉพาะงาน)
 3. **ห้ามทำ `BASE (Common Ground)` พังเด็ดขาด:**
    - **World Constraints:** เหตุ-ผล, เวลา, ทรัพยากร, กฎอนุรักษ์/แลกเปลี่ยน
-   - **Universal Constraints:** ความสอดคล้องเชิงตรรกะ, สมมาตร/ความไม่แปรเปลี่ยนข้ามมุมมอง
+   - **Universal Constraints:** ความสอดคล้องเชิงตรรกะ, สมมติ/ความไม่แปรเปลี่ยนข้ามมุมมอง
    - **Scientific Method:** สังเกต → สมมติฐาน → หาวิธีทำให้ผิด → ทดสอบ → ทำซ้ำได้
    - **Temporal Priority:** `current_input > recent_context > historical_context`
 
@@ -46,6 +46,22 @@
 ## 3. โครงสร้างไฟล์ใน repo นี้
 
 - [`ARCHITECTURE.md`](ARCHITECTURE.md) — ภาพรวมสถาปัตยกรรม (ไฟล์นี้)
+- [`process/ENGINEER-PROCESS.md`](process/ENGINEER-PROCESS.md) — ชั้นวินัยวิศวกร 7 ประตู (G0-G6) + ตัวชี้วัด
 - [`schema/board.schema.json`](schema/board.schema.json) — โครงสร้าง 1 แถว/1 เรคคอร์ด สำหรับ Google Sheet หรือฐานกลาง
-- [`nodes/`](nodes/) — โหนดย่อยแบบ modular อ่าน/เรียกใช้ทีละตัวได้ (ไม่ต้องโหลดหมดทุกครั้ง)
+- [`nodes/`](nodes/) — โหนดย่อยแบบ modular อ่าน/เรียกใช้ทีละตัวได้ (ไม่ต้องโหลดหมดทุกครั้ง) — mesh `00-09` + เกตวิศวกร `10-14`
+- [`templates/`](templates/) — แม่แบบบันทึกงาน: task card / experiment log / verdict card
 - [`engine/mesh.py`](engine/mesh.py) — โค้ดต้นแบบที่รันได้จริง (`python3 engine/mesh.py`) ไม่ต้องลงแพ็กเกจเพิ่ม
+- [`engine/engineer_process.py`](engine/engineer_process.py) — เอนจินกระบวนการวิศวกร + [`engine/test_engineer_process.py`](engine/test_engineer_process.py) (ชุดทดสอบ)
+- [`.github/workflows/tests.yml`](.github/workflows/tests.yml) — CI รัน demo + tests ทุก push
+
+---
+
+## 4. Engineer Process Spine (ชั้นวินัยวิศวกร — เพิ่มเติม)
+
+> Mesh บอกว่า *คิดอย่างไรให้รอด* — Process spine บอกว่า *ก่อนจะไปต่อ ต้องมีอะไรในมือ* ทั้งสองชั้นอยู่ด้วยกันได้: ประตู (gate) ไม่ใช่ลำดับบังคับ แต่เป็นเงื่อนไขขาดไม่ได้ — เข้า/ย้อนทางไหนก็ได้ แต่ห้ามข้ามประตูที่ยังไม่มีของ
+
+- 7 ประตู: `G0 ประเมิน → G1 วางแผน → G2 ตั้งฐาน → G3 ทดลอง → G4 ทุบ → G5 ตัดสิน → G6 ปรับตัว` (ผิด → คำนวณใหม่ ห้าม post hoc)
+- กติกาเหล็ก: objective function เป็นของชั่วคราว (context window) ปรับได้แต่ต้อง bump version / พยากรณ์ก่อนเห็นผล (pre-registration) / confidence เพดาน 80% (20% = gap รับ error) / ความผิด = evidence สำหรับ Bayesian update
+- ประตูไม่ผ่าน → ย้อนกลับโหนด mesh ที่เกี่ยวข้อง (ดูตาราง mapping ใน [`process/ENGINEER-PROCESS.md`](process/ENGINEER-PROCESS.md))
+- ตัวชี้วัดต่อ task: `gate_coverage`, `prediction_error`, `tolerance`, `trend/changepoint`, `confidence_trail`, `post_hoc_rejected` — บันทึกลง board เดียวกัน เทียบข้าม task ได้
+- รันได้จริง: `python3 engine/engineer_process.py` และ `python3 engine/test_engineer_process.py`
