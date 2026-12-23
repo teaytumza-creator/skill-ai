@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "SkillAI Shared Board Record",
-  "description": "1 record = 1 Google Sheet row / 1 JSONL line. Enables decoupled hive-mind coordination without sharing internal node state.",
+  "description": "1 record = 1 Google Sheet row / 1 JSONL line. Enables decoupled hive-mind coordination without sharing internal node state. Writers: mesh nodes 01-09 and engineer-process gate nodes 10-14.",
   "type": "object",
   "required": [
     "record_id",
@@ -24,7 +24,7 @@
     },
     "task_id": {
       "type": "string",
-      "description": "Shared problem/mission identifier"
+      "description": "Shared problem/mission identifier (e.g. TASK-0007, ENG-DEMO-001)"
     },
     "parent_id": {
       "type": ["string", "null"],
@@ -32,7 +32,7 @@
     },
     "node_id": {
       "type": "string",
-      "description": "Module/agent that wrote this record (e.g. 02-eliminate-archive, 08-coordinator-prune)"
+      "description": "Module/agent that wrote this record. Mesh nodes (e.g. 02-eliminate-archive, 08-coordinator-prune) or engineer gate nodes (10-assess-objective, 11-hypothesis-axioms, 12-causal-tradeoff, 13-tolerance-stress, 14-bayes-confidence)"
     },
     "record_type": {
       "type": "string",
@@ -43,7 +43,13 @@
         "edge_case_archive",
         "composed_result",
         "failure_path",
-        "crystallized_skill"
+        "crystallized_skill",
+        "gate_check",
+        "prediction",
+        "experiment_result",
+        "stress_result",
+        "verdict",
+        "bayes_update"
       ]
     },
     "constraint_tier": {
@@ -67,7 +73,12 @@
     },
     "status": {
       "type": "string",
-      "enum": ["active", "pruned", "archived", "rerouted", "verified"]
+      "enum": ["active", "pruned", "archived", "rerouted", "verified", "recalculating"]
+    },
+    "confidence": {
+      "type": ["number", "null"],
+      "maximum": 0.8,
+      "description": "Confidence is HARD-CAPPED at 0.8. The remaining 0.2 is the error/loss gap kept open for Bayesian feedback learning (inverse motivation). Used by engineer gate nodes 10-14."
     },
     "summary": {
       "type": "string",
