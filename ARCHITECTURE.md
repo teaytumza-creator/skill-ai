@@ -47,5 +47,10 @@
 
 - [`ARCHITECTURE.md`](ARCHITECTURE.md) — ภาพรวมสถาปัตยกรรม (ไฟล์นี้)
 - [`schema/board.schema.json`](schema/board.schema.json) — โครงสร้าง 1 แถว/1 เรคคอร์ด สำหรับ Google Sheet หรือฐานกลาง
-- [`nodes/`](nodes/) — โหนดย่อยแบบ modular อ่าน/เรียกใช้ทีละตัวได้ (ไม่ต้องโหลดหมดทุกครั้ง)
+- [`nodes/`](nodes/) — โหนดย่อยแบบ modular อ่าน/เรียกใช้ทีละตัวได้ (ไม่ต้องโหลดหมดทุกครั้ง) — ทะเบียนรวมอยู่ที่ [`nodes/INDEX.md`](nodes/INDEX.md)
 - [`engine/mesh.py`](engine/mesh.py) — โค้ดต้นแบบที่รันได้จริง (`python3 engine/mesh.py`) ไม่ต้องลงแพ็กเกจเพิ่ม
+- [`tests/`](tests/) — ชุดทดสอบ (pytest) ยืนยันว่าเอนจิน โหนด และ schema ตรงกับที่เอกสารอ้าง
+- [`evals/`](evals/) — สเปกกรณีพฤติกรรมเอเจนต์ + ที่บันทึกผลรันจริง (ไม่มีตัวสอบอัตโนมัติโดยตั้งใจ)
+- [`pyproject.toml`](pyproject.toml) / [`requirements-dev.txt`](requirements-dev.txt) — ค่าตั้ง dev / lint / test
+- [`.github/workflows/ci.yml`](.github/workflows/ci.yml) — CI รันทุก pull request และ push ไป `main`
+- [`AGENTS.md`](AGENTS.md) — กฎสำหรับเอเจนต์ที่มาทำงานใน repo นี้

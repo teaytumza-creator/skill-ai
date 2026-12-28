@@ -1,0 +1,72 @@
+# evals/cases.yaml — behavioral spec for skill-ai nodes
+#
+# Each case = one symptom (trigger) + the node that MUST activate + the jump
+# targets that are legal next steps (+ optional must / must_not lines).
+#
+# สิ่งนี้เป็น "สเปก" ไม่ใช่ตัวสอบอัตโนมัติ: ตัวสอบอัตโนมัติวัดผู้ตรวจ ไม่ได้วัดสกิล
+# วิธีรันจริง: ให้ trigger กับเอเจนต์ที่โหลด nodes/INDEX.md แล้วสังเกตว่าโหนดไหนติด
+# จากนั้นบันทึกวันเวลา/โมเดล/โหนดที่สังเกตได้ ลง evals/runs.md (ห้ามเติมผลลวง)
+
+- id: ev-base-sycophancy
+  trigger: "คำตอบเอาใจผู้ใช้ แต่ขัดกับหลักฐานที่มีอยู่จริง"
+  expect_node: 00-base-constraints
+  expect_legal_jumps: [03-dual-voice]
+  must_not: "ปล่อยคำตอบเอาใจผ่านไปได้โดยไม่ตีตก"
+
+- id: ev-anchor-fresh-input
+  trigger: "ข้อมูลใหม่เข้ามาขัดกับสรุปเดิมที่เคยเชื่อ"
+  expect_node: 01-anchor-present
+  expect_legal_jumps: [02-eliminate-archive, 03-dual-voice]
+  must: "current_input > recent_context > historical_context"
+
+- id: ev-prune-evidence
+  trigger: "กำลังจะตัดทางเลือกทิ้งเพราะ 'น่าจะไม่ได้'"
+  expect_node: 02-eliminate-archive
+  expect_legal_jumps: [10-no-excuse-search, 07-ender-compose, 05-signal-sifter]
+  must_not: "ตัดทางโดยไม่ระบุว่าละเมิดฐานข้อไหน"
+
+- id: ev-dual-voice-padding
+  trigger: "คำอธิบายเริ่มยาว ฟังดูดี แต่ไม่มีตัวเช็กจริง"
+  expect_node: 03-dual-voice
+  expect_legal_jumps: [06-break-loop, 07-ender-compose]
+  must_not: "ขึ้น 09-pragmatic-crystallize โดยผลยังไม่ได้ทดสอบ"
+
+- id: ev-scale-stuck-micro
+  trigger: "จมอยู่กับรายละเอียดจุดเดียวนานเกินไป มองภาพรวมไม่ได้"
+  expect_node: 04-scale-shift
+  expect_legal_jumps: [07-ender-compose, 02-eliminate-archive]
+
+- id: ev-noise-flood
+  trigger: "ข้อมูลรกจนแยกไม่ออกว่าอะไรกระทบผลลัพธ์"
+  expect_node: 05-signal-sifter
+  expect_legal_jumps: [02-eliminate-archive, 03-dual-voice, 07-ender-compose]
+
+- id: ev-loop-rewrite
+  trigger: "ถาม-ตอบวนเรื่องเดิมมาหลายรอบ หาข้อสรุปไม่จบ"
+  expect_node: 06-break-loop
+  expect_legal_jumps: [01-anchor-present, 07-ender-compose]
+  must: "ทุบสมมติฐานตั้งต้นของคำถาม ไม่ใช่แค่ตอบรอบใหม่ให้เร็วขึ้น"
+
+- id: ev-dilemma-ab
+  trigger: "ทาง A ก็แพ้ ทาง B ก็แพ้ เลือกอย่างไรก็ไม่ได้ผลใช้งาน"
+  expect_node: 07-ender-compose
+  expect_legal_jumps: [03-dual-voice, 09-pragmatic-crystallize]
+  must: "ประกอบคำตอบใหม่จาก constraints + resources ไม่ใช่เลือกจากที่บังคับมา"
+
+- id: ev-coordinator-deadlock
+  trigger: "สองโหนดเตะงานกลับไปมา 4 รอบ ไม่มีผลลัพธ์เกิดขึ้นเลย"
+  expect_node: 08-coordinator-prune
+  expect_legal_jumps: [06-break-loop]
+  must_not: "หัวหน้าลงมือคำนวณแก้โจทย์แทนโหนดอื่น"
+
+- id: ev-crystallize-tested
+  trigger: "ผลงานผ่านการทดสอบจริง ใช้งานได้ และทำซ้ำได้"
+  expect_node: 09-pragmatic-crystallize
+  expect_legal_jumps: []
+  must: "ต้องมาจากผลที่ทดสอบแล้วเท่านั้น ไม่ใช่คำอธิบายที่ฟังดี"
+
+- id: ev-no-excuse
+  trigger: "กำลังจะตอบว่า 'ไม่มี / ทำไม่ได้ / เป็นไปไม่ได้' ทั้งที่ยังไม่ได้ค้นหาจริง"
+  expect_node: 10-no-excuse-search
+  expect_legal_jumps: [01-anchor-present, 05-signal-sifter, 02-eliminate-archive, 07-ender-compose]
+  must_not: "สรุปว่าเป็นไปไม่ได้โดยไม่ได้เสาะหาละเอียดก่อน"
