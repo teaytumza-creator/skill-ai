@@ -58,7 +58,7 @@
     },
     "anchor_balance": {
       "type": "string",
-      "description": "Directional drift across 2 anchors (e.g. balanced | lean_open | lean_rigid | lean_micro | lean_macro | lean_white | lean_black)"
+      "description": "Directional drift across 2 anchors (balanced | lean_open | lean_rigid | lean_micro | lean_macro | lean_white | lean_black | both_unusable)"
     },
     "outcome_usable": {
       "type": "string",
